@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ur\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Home"
+msgstr "صفحۂ اول"
+
+msgid "Order"
+msgstr "آرڈر"
+
+msgid "Billing"
+msgstr "بلنگ"
+
+msgid "Dispatch"
+msgstr "ترسیل"
+
+msgid "Made at home, delivered with care"
+msgstr "گھر کا تازہ کھانا، محبت کے ساتھ"
+
+msgid "A good meal feels like home."
+msgstr "اچھا کھانا گھر جیسا ہوتا ہے۔"
+
+msgid "Our menu"
+msgstr "آج کا مینو"
+
+msgid "Plan your meals"
+msgstr "اپنے کھانے کا پلان بنائیں"
+
+msgid "Breakfast"
+msgstr "ناشتہ"
+
+msgid "Lunch"
+msgstr "دوپہر"
+
+msgid "Dinner"
+msgstr "رات"

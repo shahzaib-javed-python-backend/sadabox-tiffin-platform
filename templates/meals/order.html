@@ -1,0 +1,56 @@
+{% extends "meals/base.html" %}
+{% load static %}
+{% block title %}Order Homemade Meals | SadaBox Faisalabad{% endblock %}
+{% block meta_description %}Order fresh homemade meals from SadaBox in Faisalabad. Choose breakfast, lunch or dinner and arrange one-time, weekly or monthly tiffin delivery.{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow" data-en="Homemade, your way" data-ur="گھر کا کھانا، آپ کی پسند">Homemade, your way</p><h1 data-en="Plan your meals" data-ur="اپنے کھانے کا پلان بنائیں">Plan your meals</h1><p data-en="Choose one, two or all three meal slots. Pricing updates as you make your choices." data-ur="ایک، دو یا تینوں کھانے منتخب کریں۔ قیمت آپ کے انتخاب کے ساتھ تبدیل ہوگی۔">Choose one, two or all three meal slots. Pricing updates as you make your choices.</p></section>
+<div class="order-layout">
+  <form class="panel order-form" id="order-form" method="post" action="{% url 'order_create' %}">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <fieldset><legend data-en="Your meal schedule" data-ur="آپ کا کھانے کا شیڈول">Your meal schedule</legend>
+      <div class="field"><label for="{{ form.frequency_type.id_for_label }}" data-en="Meal frequency" data-ur="کھانوں کی تعداد">Meal frequency</label><select class="form-control" name="frequency_type" id="id_frequency_type" required><option value="" disabled {% if not form.frequency_type.value %}selected{% endif %}>Choose a plan</option><option value="ONE_TIME" data-en="1-time meals" data-ur="ایک وقت کا کھانا" {% if form.frequency_type.value == 'ONE_TIME' %}selected{% endif %}>1-time meals</option><option value="TWO_TIME" data-en="2-time meals" data-ur="دو وقت کا کھانا" {% if form.frequency_type.value == 'TWO_TIME' %}selected{% endif %}>2-time meals</option><option value="THREE_TIME" data-en="3-time meals" data-ur="تین وقت کا کھانا" {% if form.frequency_type.value == 'THREE_TIME' %}selected{% endif %}>3-time meals</option></select>{{ form.frequency_type.errors }}</div>
+      <div class="slot-picker">
+        <label class="slot-option"><input type="checkbox" name="includes_breakfast" id="id_includes_breakfast" {% if form.includes_breakfast.value %}checked{% endif %}><span>☀️ <b data-en="Breakfast" data-ur="ناشتہ">Breakfast</b><small>صبح</small></span></label>
+        <label class="slot-option"><input type="checkbox" name="includes_lunch" id="id_includes_lunch" {% if form.includes_lunch.value %}checked{% endif %}><span>🍛 <b data-en="Lunch" data-ur="دوپہر">Lunch</b><small>دوپہر</small></span></label>
+        <label class="slot-option"><input type="checkbox" name="includes_dinner" id="id_includes_dinner" {% if form.includes_dinner.value %}checked{% endif %}><span>🌙 <b data-en="Dinner" data-ur="رات">Dinner</b><small>رات</small></span></label>
+      </div>
+      <p class="field-hint" id="slot-hint" role="status"></p>
+    </fieldset>
+    <fieldset><legend data-en="When & where" data-ur="کب اور کہاں">When & where</legend>
+      <div class="form-grid">
+        <div class="field"><label for="{{ form.order_date.id_for_label }}" data-en="Start date" data-ur="آغاز کی تاریخ">Start date</label>{{ form.order_date }}{{ form.order_date.errors }}</div>
+        <div class="field"><label for="{{ form.duration_days.id_for_label }}" data-en="Plan duration" data-ur="پلان کی مدت">Plan duration</label><select class="form-control" name="duration_days" id="id_duration_days"><option value="1" data-en="Single day" data-ur="ایک دن" {% if form.duration_days.value == 1 %}selected{% endif %}>Single day</option><option value="7" data-en="Weekly · 7 days" data-ur="ہفتہ وار · ۷ دن" {% if form.duration_days.value == 7 %}selected{% endif %}>Weekly · 7 days</option><option value="30" data-en="Monthly · 30 days" data-ur="ماہانہ · ۳۰ دن" {% if form.duration_days.value == 30 %}selected{% endif %}>Monthly · 30 days</option></select>{{ form.duration_days.errors }}</div>
+        <div class="field"><label for="{{ form.service_area.id_for_label }}" data-en="Service area" data-ur="سروس ایریا">Service area</label>{{ form.service_area }}{{ form.service_area.errors }}</div>
+        <div class="field"><label for="{{ form.delivery_mode.id_for_label }}" data-en="Pickup or delivery" data-ur="پک اپ یا ڈیلیوری">Pickup or delivery</label><select class="form-control" name="delivery_mode" id="id_delivery_mode"><option value="DELIVERY" data-en="Delivery" data-ur="ڈیلیوری" {% if form.delivery_mode.value == 'DELIVERY' %}selected{% endif %}>Delivery</option><option value="NO_CONTACT_DELIVERY" data-en="No-contact delivery" data-ur="بغیر رابطہ ڈیلیوری" {% if form.delivery_mode.value == 'NO_CONTACT_DELIVERY' %}selected{% endif %}>No-contact delivery</option><option value="TAKEAWAY" data-en="Pickup / takeaway" data-ur="پک اپ / لے جانے کے لیے" {% if form.delivery_mode.value == 'TAKEAWAY' %}selected{% endif %}>Pickup / takeaway</option></select>{{ form.delivery_mode.errors }}</div>
+      </div>
+    </fieldset>
+    <fieldset><legend data-en="Your details" data-ur="آپ کی تفصیلات">Your details</legend>
+      <div class="form-grid">
+        <div class="field"><label for="{{ form.customer_name.id_for_label }}" data-en="Full name" data-ur="پورا نام">Full name</label>{{ form.customer_name }}{{ form.customer_name.errors }}</div>
+        <div class="field"><label for="{{ form.phone_number.id_for_label }}" data-en="Phone number" data-ur="فون نمبر">Phone number</label>{{ form.phone_number }}{{ form.phone_number.errors }}</div>
+        <div class="field"><label for="{{ form.whatsapp_number.id_for_label }}" data-en="WhatsApp number (optional)" data-ur="واٹس ایپ نمبر (اختیاری)">WhatsApp number (optional)</label>{{ form.whatsapp_number }}{{ form.whatsapp_number.errors }}</div>
+        <div class="field full-width"><label for="{{ form.address.id_for_label }}" data-en="Delivery address" data-ur="ڈیلیوری کا پتہ">Delivery address</label>{{ form.address }}{{ form.address.errors }}</div>
+        <div class="field full-width"><label for="{{ form.notes.id_for_label }}" data-en="Notes (spice, roti count, no-contact instructions)" data-ur="ہدایات (مرچ، روٹیوں کی تعداد، بغیر رابطہ ڈیلیوری)">Notes (spice, roti count, no-contact instructions)</label>{{ form.notes }}{{ form.notes.errors }}</div>
+        <div class="field full-width"><label for="{{ form.extra_items.id_for_label }}" data-en="Extra items (optional)" data-ur="اضافی اشیاء (اختیاری)">Extra items (optional)</label>{{ form.extra_items }}{{ form.extra_items.errors }}</div>
+      </div>
+    </fieldset>
+    <div class="offline-message" id="offline-order-message" hidden></div>
+    <button class="button submit-button" type="submit" data-en="Place order request" data-ur="آرڈر کی درخواست بھیجیں">Place order request</button>
+    <p class="fine-print" data-en="No online payment required. We confirm availability and final amount by phone." data-ur="آن لائن ادائیگی ضروری نہیں۔ دستیابی اور حتمی رقم فون پر تصدیق کی جائے گی۔">No online payment required. We confirm availability and final amount by phone.</p>
+  </form>
+  <aside class="panel price-panel">
+    <span class="card-icon">🧾</span><h2 data-en="Estimated total" data-ur="تخمینی کل رقم">Estimated total</h2>
+    <p class="price-total" id="price-total">PKR —</p>
+    <p id="price-breakdown" data-en="Select a meal slot and service area to see the estimate." data-ur="تخمینہ دیکھنے کے لیے کھانے اور سروس ایریا منتخب کریں۔">Select a meal slot and service area to see the estimate.</p>
+    <div class="price-note" data-en="Final amount is confirmed by our team. Menu prices may vary by dish." data-ur="حتمی رقم ہماری ٹیم بتائے گی۔ مینو کی قیمتیں ڈش کے مطابق مختلف ہو سکتی ہیں۔">Final amount is confirmed by our team. Menu prices may vary by dish.</div>
+    <a class="button button-outline whatsapp-order" id="whatsapp-order" href="https://wa.me/923401787064" data-en="Order / Chat on WhatsApp" data-ur="آرڈر / واٹس ایپ پر بات کریں">Order / Chat on WhatsApp</a>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.KHANA_ORDER = {menuUrl: "{% url 'api_menu' %}", orderUrl: "{% url 'api_sync_order' %}", csrfToken: "{{ csrf_token }}"};
+</script>
+<script src="{% static 'meals/order.js' %}?v=3" defer></script>
+{% endblock %}

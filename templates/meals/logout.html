@@ -1,0 +1,17 @@
+{% extends "meals/base.html" %}
+{% block title %}Signed out · SadaBox{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+{% block content %}
+<section class="success-card">
+  <div class="success-icon">✓</div><h1>You are signed out.</h1>
+  <p>Private offline ledger and dispatch snapshots are being cleared from this browser. Queued staff changes remain on this device and will only sync when the same staff account signs in again.</p>
+  <a class="button" href="{% url 'home' %}">Back to home</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.addEventListener("load", () => {
+    if (window.KhanaOffline) window.KhanaOffline.clearPrivateCache().catch((error) => console.error("Could not clear offline staff data.", error));
+  });
+</script>
+{% endblock %}

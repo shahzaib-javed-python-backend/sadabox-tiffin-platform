@@ -1,0 +1,96 @@
+{% extends "meals/base.html" %}
+{% load static %}
+{% block title %}SadaBox | Ghar Ka Khana &amp; Homemade Tiffin Service in Faisalabad{% endblock %}
+{% block meta_description %}Need ghar ka khana or homemade food delivery in Faisalabad? SadaBox offers breakfast, lunch boxes and tiffin plans. Check home delivery for your area.{% endblock %}
+{% block social_title %}SadaBox | Ghar Ka Khana &amp; Homemade Tiffin Service in Faisalabad{% endblock %}
+{% block social_description %}Ghar ka khana, homemade food delivery, breakfast, lunch boxes and tiffin plans from SadaBox in Faisalabad.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow" data-en="Made at home, delivered with care" data-ur="گھر کا تازہ کھانا، محبت کے ساتھ">Made at home, delivered with care</p>
+    <h1 data-en="A good meal feels like home." data-ur="اچھا کھانا گھر جیسا ہوتا ہے۔">A good meal feels like home.</h1>
+    <p class="hero-copy" data-en="Fresh, hygienic homemade food and flexible tiffin plans from SadaBox in Faisalabad." data-ur="فیصل آباد میں صدا باکس کا تازہ اور صاف ستھرا گھریلو کھانا اور لچکدار ٹفن پلان۔">Fresh, hygienic homemade food and flexible tiffin plans from SadaBox in Faisalabad.</p>
+    <div class="hero-actions"><a class="button" href="{% url 'order_create' %}" data-en="Build your meal plan" data-ur="اپنا کھانے کا پلان بنائیں">Build your meal plan</a><a class="button button-outline" href="https://wa.me/923401787064" rel="noopener" data-en="Chat on WhatsApp" data-ur="واٹس ایپ پر بات کریں">Chat on WhatsApp</a></div>
+  </div>
+  <aside class="hero-card">
+    <span class="card-icon">🍲</span>
+    <h2 data-en="Your choice, your routine" data-ur="آپ کی پسند، آپ کا معمول">Your choice, your routine</h2>
+    <p data-en="Choose breakfast, lunch, dinner—or any combination. One day, weekly or monthly." data-ur="ناشتہ، دوپہر یا رات کا کھانا منتخب کریں۔ ایک دن، ہفتہ وار یا ماہانہ۔">Choose breakfast, lunch, dinner—or any combination. One day, weekly or monthly.</p>
+    <strong>0340 1787064</strong>
+  </aside>
+</section>
+
+<aside class="order-notice" aria-label="Ordering information">
+  <span aria-hidden="true">ℹ️</span>
+  <div>
+    <strong data-en="Ordering information" data-ur="آرڈر کی معلومات">Ordering information</strong>
+    <p data-en="Lunch is available to order. For a special or custom dish, please place your order at least 1 day in advance."
+       data-ur="دوپہر کے کھانے کے آرڈرز دستیاب ہیں۔ کسی خاص یا حسبِ فرمائش ڈش کے لیے کم از کم ایک دن پہلے آرڈر دیں۔">
+      Lunch is available to order. For a special or custom dish, please place your order at least 1 day in advance.
+    </p>
+  </div>
+</aside>
+
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">Today's kitchen</p><h2 data-en="Our menu" data-ur="آج کا مینو">Our menu</h2></div><a href="{% url 'order_create' %}" data-en="Order a meal →" data-ur="کھانا آرڈر کریں ←">Order a meal →</a></div>
+  {% if items %}
+  <div class="menu-grid">
+    {% for item in items %}
+    <article class="menu-card">
+      {% if item.image %}<img class="meal-image" src="{{ item.image.url }}" alt="{{ item.name_en }}">{% else %}<div class="meal-placeholder">{% if item.meal_type == 'BREAKFAST' %}☀️{% elif item.meal_type == 'LUNCH' %}🍛{% else %}🌙{% endif %}</div>{% endif %}
+      <div class="meal-copy"><span class="tag">{{ item.get_meal_type_display }}</span><h3>{% if request.LANGUAGE_CODE == 'ur' and item.name_ur %}{{ item.name_ur }}{% else %}{{ item.name_en }}{% endif %}</h3>
+        <p>{% if request.LANGUAGE_CODE == 'ur' and item.description_ur %}{{ item.description_ur }}{% else %}{{ item.description_en }}{% endif %}</p>
+        <strong class="price">PKR {{ item.price }}</strong>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><p data-en="Today's menu is being prepared. Please call or message us for available meals." data-ur="آج کا مینو تیار کیا جا رہا ہے۔ دستیاب کھانوں کے لیے کال یا پیغام کریں۔">Today's menu is being prepared. Please call or message us for available meals.</p><a href="https://wa.me/923401787064" rel="noopener">WhatsApp: 0340 1787064</a></div>
+  {% endif %}
+</section>
+
+<section class="section areas-section">
+  <p class="eyebrow">Serving our neighbourhood</p><h2 data-en="Delivery around Faisalabad" data-ur="فیصل آباد میں ڈیلیوری">Delivery around Faisalabad</h2>
+  <div class="area-list">{% for area in areas %}<span>{{ area.area_name }}</span>{% empty %}<span>Faisalabad</span>{% endfor %}</div>
+  <div class="seo-copy">
+    <h3 data-en="Homemade food delivery and tiffin service in Faisalabad" data-ur="فیصل آباد میں گھر کا کھانا اور ٹفن سروس">Homemade food delivery and tiffin service in Faisalabad</h3>
+    <p data-en="Looking for ghar ka khana, homemade food near you, or a lunch box service in Faisalabad? SadaBox offers breakfast, lunch, dinner and tiffin plans. Choose your area in the order form to check home delivery availability."
+       data-ur="گھر کا کھانا یا فیصل آباد میں ہوم میڈ فوڈ ڈیلیوری تلاش کر رہے ہیں؟ صدا باکس میں ناشتہ، دوپہر اور رات کے کھانے کے ساتھ ٹفن پلان دستیاب ہیں۔ اپنے علاقے میں ڈیلیوری کی دستیابی آرڈر فارم میں چیک کریں۔">
+      Looking for ghar ka khana, homemade food near you, or a lunch box service in Faisalabad? SadaBox offers breakfast, lunch, dinner and tiffin plans. Choose your area in the order form to check home delivery availability.
+    </p>
+  </div>
+  <div class="location-map">
+    <div class="map-copy">
+      <p class="eyebrow" data-en="Our service area" data-ur="ہمارے ڈیلیوری کے علاقے">Our service area</p>
+      <h3 data-en="Find SadaBox in Faisalabad" data-ur="فیصل آباد میں صدا باکس تلاش کریں">Find SadaBox in Faisalabad</h3>
+      <p data-en="Find SadaBox - Ghar Ka Khana &amp; Homemade Tiffin Service in Faisalabad on Google Maps." data-ur="گوگل میپس پر فیصل آباد میں صدا باکس - گھر کا کھانا اور ہوم میڈ ٹفن سروس تلاش کریں۔">Find SadaBox - Ghar Ka Khana &amp; Homemade Tiffin Service in Faisalabad on Google Maps.</p>
+      <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=SadaBox%20-%20Ghar%20Ka%20Khana%20%26%20Homemade%20Tiffin%20Service%2C%20Faisalabad%2C%20Pakistan" target="_blank" rel="noopener noreferrer" data-en="Search on Google Maps" data-ur="گوگل میپس پر تلاش کریں">Search on Google Maps</a>
+    </div>
+    <iframe
+      title="SadaBox - Ghar Ka Khana &amp; Homemade Tiffin Service in Faisalabad"
+      src="https://www.google.com/maps?q=SadaBox%20-%20Ghar%20Ka%20Khana%20%26%20Homemade%20Tiffin%20Service%2C%20Faisalabad%2C%20Pakistan&amp;output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "SadaBox - Ghar Ka Khana & Homemade Tiffin Service",
+  "description": "Homemade food and tiffin service in Faisalabad.",
+  "telephone": "+923401787064",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Faisalabad",
+    "addressRegion": "Punjab",
+    "addressCountry": "PK"
+  },
+  "areaServed": ["Eden Valley", "Zia Colony", "Faisalabad"],
+  "servesCuisine": "Pakistani"
+}
+</script>
+{% endblock %}

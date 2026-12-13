@@ -1,0 +1,11 @@
+{% extends "meals/base.html" %}
+{% block title %}Order Received · SadaBox{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+{% block content %}
+<section class="success-card">
+  <div class="success-icon">✓</div><p class="eyebrow">Thank you</p><h1>Your order request is with us.</h1>
+  <p>Request #{{ order.pk }} · {{ order.customer_name }} · PKR {{ order.total_amount }}</p>
+  <p>We'll call {{ order.phone_number }} to confirm your meal plan and delivery details.</p>
+  <div class="hero-actions"><a class="button" href="{{ whatsapp_url }}" rel="noopener">Continue on WhatsApp</a><a class="button button-outline" href="{% url 'home' %}">Back to home</a></div>
+</section>
+{% endblock %}

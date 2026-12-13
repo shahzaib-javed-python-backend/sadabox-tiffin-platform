@@ -1,0 +1,17 @@
+{% extends "meals/base.html" %}
+{% block title %}Monthly Billing Ledger · SadaBox{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow" data-en="Staff workspace" data-ur="عملے کا ڈیش بورڈ">Staff workspace</p><h1 data-en="Monthly billing ledger" data-ur="ماہانہ بلنگ لیجر">Monthly billing ledger</h1><p data-en="Customer invoices, payment history and pending balances. Print this page or use your browser's Save as PDF." data-ur="کسٹمر کے بل، ادائیگیوں کی تاریخ اور بقایا رقم۔ پرنٹ کریں یا پی ڈی ایف محفوظ کریں۔">Customer invoices, payment history and pending balances. Print this page or use your browser's Save as PDF.</p></section>
+<div class="ledger-toolbar"><span>{{ bills|length }} recent bill(s)</span><button class="button button-outline" onclick="window.print()" type="button" data-en="Print / Save PDF" data-ur="پرنٹ / پی ڈی ایف محفوظ کریں">Print / Save PDF</button></div>
+<div class="table-wrap"><table><thead><tr><th>Customer / plan</th><th>Billing month</th><th>Active days</th><th>Base + extras</th><th>Paid</th><th>Balance</th><th>Status</th><th>Record payment</th></tr></thead><tbody>
+{% for bill in bills %}<tr data-bill-id="{{ bill.pk }}"><td><strong>{{ bill.subscription.customer_name }}</strong><small>{{ bill.subscription.phone_number }} · {{ bill.subscription.get_frequency_type_display }}</small></td><td>{{ bill.billing_month|date:"F Y" }}</td><td>{{ bill.active_days_count }}</td><td>PKR {{ bill.base_amount|add:bill.extra_amount|add:bill.delivery_fees|add:bill.adjustments_or_skips }}</td><td class="paid-amount">PKR {{ bill.paid_amount }}<small>{% for payment in bill.payments.all %}{{ payment.get_method_display }} · {{ payment.amount }}{% if not forloop.last %}, {% endif %}{% endfor %}</small></td><td class="due-amount"><strong>PKR {{ bill.due_amount }}</strong></td><td><span class="status status-{{ bill.status|lower }}">{{ bill.get_status_display }}</span></td><td><div class="payment-controls"><input class="form-control payment-amount" type="number" min="0.01" step="0.01" placeholder="Amount"><select class="form-control payment-method"><option value="CASH">Cash</option><option value="BANK">Bank</option><option value="EASYPAISA">EasyPaisa</option><option value="JAZZCASH">JazzCash</option></select><button class="button record-payment" type="button" data-bill-id="{{ bill.pk }}">Add</button><small class="payment-result" role="status"></small></div></td></tr>
+{% empty %}<tr><td colspan="7" class="empty-cell">No bills yet. Create subscriptions and monthly bills in Django Admin.</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="fine-print">To collect payments offline, use the staff sync queue on an authenticated device. For recurring bill creation, see the setup guide.</p>
+{% endblock %}
+{% block scripts %}
+{% load static %}
+<script>window.KHANA_LEDGER = {paymentUrl: "{% url 'api_sync_payment' %}", csrfToken: "{{ csrf_token }}"};</script>
+<script src="{% static 'meals/ledger.js' %}?v=3" defer></script>
+{% endblock %}

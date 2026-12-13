@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}" dir="{% if request.LANGUAGE_CODE == 'ur' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d684c">
+  <title>{% block title %}SadaBox - Ghar Ka Khana &amp; Homemade Tiffin Service{% endblock %}</title>
+  <link rel="icon" type="image/jpeg" href="{% static 'meals/logo.jpg' %}">
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <link rel="stylesheet" href="{% static 'meals/site.css' %}?v=7">
+  <meta name="description" content="{% block meta_description %}Fresh homemade food and tiffin service in Faisalabad. Order lunch, dinner, and weekly meal plans from SadaBox.{% endblock %}">
+  <meta name="robots" content="{% block meta_robots %}index,follow{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SadaBox - Ghar Ka Khana &amp; Homemade Tiffin Service">
+  <meta property="og:title" content="{% block social_title %}SadaBox - Ghar Ka Khana &amp; Homemade Tiffin Service{% endblock %}">
+  <meta property="og:description" content="{% block social_description %}Fresh homemade meals and tiffin plans in Faisalabad. Order from SadaBox.{% endblock %}">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'meals/logo.jpg' %}">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="SadaBox - Ghar Ka Khana &amp; Homemade Tiffin Service"><img class="brand-mark" src="{% static 'meals/logo.jpg' %}" alt=""><span>SadaBox<small>Ghar Ka Khana · Homemade Tiffin Service</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="{% url 'home' %}" data-en="Home" data-ur="صفحۂ اول">Home</a>
+      <a href="{% url 'order_create' %}" data-en="Order" data-ur="آرڈر">Order</a>
+      <a href="{% url 'ledger' %}" data-en="Billing" data-ur="بلنگ">Billing</a>
+      <a href="{% url 'dispatch' %}" data-en="Dispatch" data-ur="ترسیل">Dispatch</a>
+    </nav>
+    <div class="header-actions">
+      <span class="sync-badge" id="sync-status" role="status">Connecting…</span>
+      {% if user.is_authenticated %}<form method="post" action="{% url 'staff_logout' %}">{% csrf_token %}<button class="language-button" type="submit">Sign out</button></form>{% endif %}
+      <form method="post" action="{% url 'toggle_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="language-button" type="submit" name="language" value="{% if request.LANGUAGE_CODE == 'ur' %}en{% else %}ur{% endif %}">
+          {% if request.LANGUAGE_CODE == 'ur' %}English{% else %}اردو{% endif %}
+        </button>
+      </form>
+    </div>
+  </header>
+  <main class="container">
+    {% if messages %}{% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo" href="{% url 'home' %}">
+          <img src="{% static 'meals/logo.jpg' %}" alt="">
+          <div class="footer-logo-copy"><strong>SadaBox</strong><small data-en="Ghar Ka Khana · Homemade Tiffin Service" data-ur="گھر کا کھانا · گھریلو ٹفن سروس">Ghar Ka Khana · Homemade Tiffin Service</small></div>
+        </a>
+        <p data-en="Fresh, hygienic, homemade meals prepared with care in Faisalabad." data-ur="فیصل آباد میں محبت سے تیار کیا گیا تازہ اور صاف ستھرا گھریلو کھانا۔">Fresh, hygienic, homemade meals prepared with care in Faisalabad.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <h2 data-en="Quick links" data-ur="اہم لنکس">Quick links</h2>
+        <a href="{% url 'home' %}" data-en="Home" data-ur="صفحۂ اول">Home</a>
+        <a href="{% url 'order_create' %}" data-en="Place an order" data-ur="آرڈر کریں">Place an order</a>
+        <a href="{% url 'ledger' %}" data-en="Billing" data-ur="بلنگ">Billing</a>
+        <a href="{% url 'dispatch' %}" data-en="Dispatch" data-ur="ترسیل">Dispatch</a>
+      </nav>
+      <div class="footer-contact">
+        <h2 data-en="Get in touch" data-ur="رابطہ کریں">Get in touch</h2>
+        <a href="tel:+923401787064">0340 1787064</a>
+        <a href="https://wa.me/923401787064" rel="noopener" data-en="Chat on WhatsApp" data-ur="واٹس ایپ پر پیغام دیں">Chat on WhatsApp</a>
+        <p data-en="Faisalabad, Pakistan" data-ur="فیصل آباد، پاکستان">Faisalabad, Pakistan</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-en="© SadaBox · Made with care in Faisalabad" data-ur="© صدا باکس · فیصل آباد میں محبت سے تیار کردہ">© SadaBox · Made with care in Faisalabad</p>
+      <a href="#top" data-en="Back to top ↑" data-ur="اوپر جائیں ↑">Back to top ↑</a>
+    </div>
+  </footer>
+  <script>window.KHANA_USER_ID = "{% if user.is_authenticated %}{{ user.pk }}{% else %}public{% endif %}";</script>
+  <script src="{% static 'meals/offline-manager.js' %}?v=3" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

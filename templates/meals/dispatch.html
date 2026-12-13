@@ -1,0 +1,28 @@
+{% extends "meals/base.html" %}
+{% load static %}
+{% block title %}Rider Dispatch · SadaBox{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow" data-en="Kitchen & dispatch" data-ur="کچن اور ترسیل">Kitchen & dispatch</p><h1 data-en="Today's kitchen & deliveries" data-ur="آج کے کھانے اور ڈیلیوریز">Today's kitchen & deliveries</h1><p data-en="Orders grouped for meal preparation; dispatch updates save locally when offline and sync when connected." data-ur="کھانے کی تیاری کے لیے آرڈرز؛ آف لائن تبدیلیاں محفوظ ہوں گی اور کنکشن پر سنک ہو جائیں گی۔">Orders grouped for meal preparation; dispatch updates save locally when offline and sync when connected.</p></section>
+<div class="prep-summary"><div><strong>{{ breakfast_count }}</strong><span>Breakfasts</span></div><div><strong>{{ lunch_count }}</strong><span>Lunches</span></div><div><strong>{{ dinner_count }}</strong><span>Dinners</span></div></div>
+<div class="dispatch-grid">
+  {% for order in orders %}
+  <article class="dispatch-card" data-order-id="{{ order.pk }}" data-order-updated="{{ order.updated_at|date:'Y-m-d\\TH:i:s.uP' }}">
+    <div class="dispatch-head"><div><span class="tag">{{ order.get_frequency_type_display }}</span><h2>#{{ order.pk }} · {{ order.customer_name }}</h2></div><span class="status">{{ order.get_status_display }}</span></div>
+    <p><strong>{{ order.service_area.area_name }}</strong> · {{ order.address }}</p>
+    <p>{{ order.phone_number }} · {{ order.get_delivery_mode_display }}</p>
+    <div class="slot-list">{% if order.includes_breakfast %}<span>☀️ Breakfast</span>{% endif %}{% if order.includes_lunch %}<span>🍛 Lunch</span>{% endif %}{% if order.includes_dinner %}<span>🌙 Dinner</span>{% endif %}</div>
+    <p class="dispatch-notes">{{ order.notes|default:"No kitchen notes" }}</p>
+    <div class="dispatch-controls">
+      <label>Rider<select class="form-control rider-select" data-order-id="{{ order.pk }}"><option value="">Unassigned</option>{% for rider in riders %}<option value="{{ rider.pk }}" {% if order.rider_id == rider.pk %}selected{% endif %}>{{ rider.full_name }}</option>{% endfor %}</select></label>
+      <label>Delivery status<select class="form-control status-select" data-order-id="{{ order.pk }}">{% for code,label in order.DeliveryStatus.choices %}<option value="{{ code }}" {% if order.delivery_status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+      <button class="button save-assignment" type="button" data-order-id="{{ order.pk }}">Save dispatch</button>
+    </div>
+  </article>
+  {% empty %}<div class="empty-state">No orders are scheduled for today.</div>{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.KHANA_DISPATCH = {assignmentUrl: "{% url 'api_sync_assignment' %}", csrfToken: "{{ csrf_token }}"};</script>
+<script src="{% static 'meals/dispatch.js' %}?v=3" defer></script>
+{% endblock %}
