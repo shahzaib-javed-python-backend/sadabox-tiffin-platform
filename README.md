@@ -141,6 +141,29 @@ Important settings include:
 
 Do not commit real secrets or `.env` files to source control.
 
+### Heroku
+
+The Heroku build runs Django's `collectstatic` command, which loads project
+settings. Set `DJANGO_SECRET_KEY` as a Heroku config var before deploying. To
+generate a secret in PowerShell and copy it to the clipboard:
+
+```powershell
+$secret = python -c "import secrets; print(secrets.token_urlsafe(50))"
+Set-Clipboard -Value $secret
+```
+
+In the Heroku Dashboard, open your app, go to **Settings** > **Config Vars** >
+**Reveal Config Vars**, and add `DJANGO_SECRET_KEY` with the clipboard value.
+Alternatively, if you have the Heroku CLI installed, run:
+
+```powershell
+heroku config:set "DJANGO_SECRET_KEY=$secret"
+```
+
+Keep the generated value private and do not add it to the repository. Clear
+your clipboard after setting the config var. The project pins Python to 3.13
+in `.python-version` so Heroku does not select an untested default version.
+
 ## Billing Commands
 
 Generate monthly bills:
